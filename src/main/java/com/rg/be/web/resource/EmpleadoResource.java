@@ -24,7 +24,7 @@ public class EmpleadoResource {
     @POST
      public void instertarTXTParalel() throws Exception{
 
-        this.eS.guardarTxtParalelo();
+        this.eS.guardarParalelo();
     }
 
     @Path("/guardarReactivo")

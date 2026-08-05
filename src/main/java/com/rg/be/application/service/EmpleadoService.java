@@ -3,8 +3,10 @@ package com.rg.be.application.service;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.stream.Stream;
 
+import com.rg.be.application.interceptors.Archivo;
 import com.rg.be.application.interceptors.MedirTiempo;
 import com.rg.be.domain.model.Empleado;
 import com.rg.be.infraestructure.repository.EmpeladoRepository;
@@ -30,6 +32,7 @@ public class EmpleadoService {
 
     }
 
+    @Archivo
     @MedirTiempo
     public void guardarTxt() throws Exception {
 
@@ -55,30 +58,34 @@ public class EmpleadoService {
         }
     }
 
-       @MedirTiempo
-    public void guardarTxtParalelo() throws Exception {
+   public void guardarParalelo(){
 
-        try (Stream<String> listas = Files.lines(path)) {
+    try (Stream<String>listas = Files.lines(path)){
+        
 
-            listas.parallel().forEach(lista -> {
+listas.parallel().forEach(lista->{
 
-                String[] datos = lista.split(",");
+String[] datos = lista.split(",");
 
-                Empleado emp = new Empleado();
+Empleado emp = new Empleado();
 
-                emp.setCi(datos[0]);
-                emp.setNombre(datos[1]);
-                emp.setApellido(datos[2]);
-                emp.setGenero(datos[3]);
+emp.setCi(datos[0]);
+emp.setNombre(datos[1]);
+emp.setApellido(datos[2]);
+emp.setGenero(datos[3]);
 
-                this.empR.persist(emp);
+this.empR.persist(emp);
 
-            });
+});
 
-        } catch (Exception e) {
-            // TODO: handle exception
-        }
+
+    } catch (Exception e) {
+        // TODO: handle exception
     }
+   }
+
+
+
 
 @MedirTiempo
     public Uni<Void> guardarTxtMulti() throws Exception{

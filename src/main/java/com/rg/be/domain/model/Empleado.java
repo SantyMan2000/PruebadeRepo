@@ -89,5 +89,13 @@ public void setGenero(String genero) {
 }
 
 
+@Override
+public String toString() {
+    return "Empleado [id=" + id + ", ci=" + ci + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
+            + "]";
+}
+
+
+
 }
 

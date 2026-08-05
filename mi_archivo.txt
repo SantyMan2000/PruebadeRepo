@@ -1,0 +1,5 @@
+guardarTxt
+Tiempo: 2026-08-04T23:06:50.000091800
+Método: guardarTxt
+Argumentos: []
+-----------------------------------------
